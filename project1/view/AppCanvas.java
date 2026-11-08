@@ -34,5 +34,9 @@ public class AppCanvas extends JPanel {
     g2d.setFont(new Font("Courier New", Font.BOLD, 28));
 
     g2d.drawString(Main.app.game.message, 50, 140);
+
+    g2d.setColor(Color.WHITE);
+
+    g2d.drawString("Score: " + Main.app.game.score, 10, 20);
   }
 }
