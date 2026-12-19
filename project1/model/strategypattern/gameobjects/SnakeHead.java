@@ -1,10 +1,10 @@
-package project1.model.gameobjects;
+package project1.model.strategypattern.gameobjects;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
 
 import project1.model.SnakeGame;
-import project1.model.gameobjects.collisionobjects.CollisionObject;
+import project1.model.strategypattern.collisionobjects.CollisionObject;
 
 public class SnakeHead extends GameObject {
 

@@ -5,8 +5,8 @@ import java.awt.event.ActionListener;
 
 import project1.Main;
 import project1.model.SnakeGame;
-import project1.model.gameobjects.GameObject;
-import project1.model.gameobjects.collisionobjects.CollisionObject;
+import project1.model.strategypattern.collisionobjects.CollisionObject;
+import project1.model.strategypattern.gameobjects.GameObject;
 import project1.view.statepattern.GameStatePlaying;
 
 public class GameLoopTimerListener implements ActionListener {

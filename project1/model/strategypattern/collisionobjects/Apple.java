@@ -1,4 +1,4 @@
-package project1.model.gameobjects.collisionobjects;
+package project1.model.strategypattern.collisionobjects;
 
 import java.awt.Color;
 import java.awt.Graphics2D;

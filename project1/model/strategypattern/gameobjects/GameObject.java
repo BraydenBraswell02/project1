@@ -1,4 +1,4 @@
-package project1.model.gameobjects;
+package project1.model.strategypattern.gameobjects;
 
 import java.awt.Color;
 import java.awt.Graphics2D;

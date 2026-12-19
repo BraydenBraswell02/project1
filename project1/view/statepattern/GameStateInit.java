@@ -1,6 +1,7 @@
 package project1.view.statepattern;
 
 import project1.Main;
+import project1.model.Vec2;
 import project1.view.AppWindow;
 
 public class GameStateInit implements GameState {
@@ -18,6 +19,8 @@ public class GameStateInit implements GameState {
     Main.app.game.init();
     Main.app.gameLoopTimer.stop();
     Main.app.window.repaint();
+
+    Main.app.game.snake.translationVector = new Vec2(1, 0);
   }
 
   @Override

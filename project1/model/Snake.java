@@ -4,17 +4,21 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 
 import project1.Main;
-import project1.model.Directions.Direction;
-import project1.model.Directions.East;
-import project1.model.gameobjects.GameObject;
-import project1.model.gameobjects.SnakeHead;
-import project1.model.gameobjects.collisionobjects.SnakeBody;
+import project1.model.observerpattern.DirectionEvent;
+import project1.model.observerpattern.DirectionObserver;
 
-public class Snake {
+import project1.model.observerpattern.Subject;
+import project1.model.strategypattern.collisionobjects.SnakeBody;
+import project1.model.strategypattern.gameobjects.GameObject;
+import project1.model.strategypattern.gameobjects.SnakeHead;
+
+public class Snake implements Subject {
+
+	public ArrayList<DirectionObserver> observers = new ArrayList<DirectionObserver>();
 
 	public ArrayList<GameObject> nodes = new ArrayList<GameObject>();
 
-	public Direction direction;
+	public Vec2 translationVector = new Vec2(1, 0);
 
 	public Snake() {}
 
@@ -25,8 +29,6 @@ public class Snake {
 		nodes.add(new SnakeHead(sx, sy));
 
 		for (int i = 1; i < length; i ++) { nodes.add(new SnakeBody(sx - i, sy)); }
-
-		direction = new East();
 	}
 
 	public void addNode() {
@@ -44,7 +46,7 @@ public class Snake {
 			nodes.get(i).position.y = nodes.get(i - 1).position.y;
 		}
 
-		head().position.translate(direction.getVector());
+		head().position.translate(translationVector);
 	}
 
 	public SnakeHead head() { return (SnakeHead) nodes.get(0); }
@@ -65,4 +67,24 @@ public class Snake {
 
 		return false;
 	}
+
+	@Override
+  public void addObserver(DirectionObserver o) { observers.add(o); }
+
+  @Override
+  public void removeObserver(DirectionObserver o) { observers.remove(o); }
+
+  @Override
+  public void notifyObserver(DirectionEvent e) {
+
+    for (int i = 0; i < observers.size(); i ++) {
+
+      switch (e) {
+        case DirectionEvent.NORTH -> observers.get(i).north();
+        case DirectionEvent.EAST  -> observers.get(i).east();
+        case DirectionEvent.SOUTH -> observers.get(i).south();
+				case DirectionEvent.WEST  -> observers.get(i).west();
+      }
+    }
+  }
 }

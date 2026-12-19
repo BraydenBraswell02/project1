@@ -3,9 +3,9 @@ package project1.model;
 import java.util.ArrayList;
 
 import project1.Main;
-import project1.model.gameobjects.GameObject;
-import project1.model.gameobjects.collisionobjects.Apple;
-import project1.model.gameobjects.collisionobjects.Wall;
+import project1.model.strategypattern.collisionobjects.Apple;
+import project1.model.strategypattern.collisionobjects.Wall;
+import project1.model.strategypattern.gameobjects.GameObject;
 
 public class SnakeGame {
 

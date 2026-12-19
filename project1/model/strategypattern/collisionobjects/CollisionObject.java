@@ -1,8 +1,8 @@
-package project1.model.gameobjects.collisionobjects;
+package project1.model.strategypattern.collisionobjects;
 
 import java.awt.Graphics2D;
 
-import project1.model.gameobjects.GameObject;
+import project1.model.strategypattern.gameobjects.GameObject;
 
 public abstract class CollisionObject extends GameObject {
 
