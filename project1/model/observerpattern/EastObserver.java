@@ -3,7 +3,7 @@ package project1.model.observerpattern;
 import project1.Main;
 import project1.model.Vec2;
 
-public class East implements DirectionObserver {
+public class EastObserver implements DirectionObserver {
 
 	@Override
 	public void north() {}

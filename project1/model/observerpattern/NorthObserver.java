@@ -3,7 +3,7 @@ package project1.model.observerpattern;
 import project1.Main;
 import project1.model.Vec2;
 
-public class North implements DirectionObserver {
+public class NorthObserver implements DirectionObserver {
 
 	@Override
 	public void north() { Main.app.game.snake.translationVector = new Vec2(0, -1); }

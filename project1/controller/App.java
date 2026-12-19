@@ -3,10 +3,10 @@ package project1.controller;
 import javax.swing.Timer;
 
 import project1.model.SnakeGame;
-import project1.model.observerpattern.East;
-import project1.model.observerpattern.North;
-import project1.model.observerpattern.South;
-import project1.model.observerpattern.West;
+import project1.model.observerpattern.EastObserver;
+import project1.model.observerpattern.NorthObserver;
+import project1.model.observerpattern.SouthObserver;
+import project1.model.observerpattern.WestObserver;
 import project1.view.AppWindow;
 
 public class App implements Runnable {
@@ -24,10 +24,10 @@ public class App implements Runnable {
 
     game.init();
 
-    game.snake.addObserver(new North());
-    game.snake.addObserver(new East());
-    game.snake.addObserver(new South());
-    game.snake.addObserver(new West());
+    game.snake.addObserver(new NorthObserver());
+    game.snake.addObserver(new EastObserver());
+    game.snake.addObserver(new SouthObserver());
+    game.snake.addObserver(new WestObserver());
 
     window.init();
 
